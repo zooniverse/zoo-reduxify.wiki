@@ -29,4 +29,10 @@ Common gotchas that you should note:
 - Even moving all into one file per module, there is still a lot of boilerplate verbosity. Two promising looking libraries that may help reduce boilerplate even more: [redux-ducks](https://github.com/PlatziDev/redux-duck) and [extensible-ducks](https://github.com/investtools/extensible-duck)
 
 ### Testing
-TODO: Add notes about testing. 
+
+Unit testing is done with enzyme and mocha, however, testing connected components will need some additional tools:
+
+- [redux-mock-store](https://github.com/arnaudbenard/redux-mock-store) can be used to test async action creators and middleware
+- [redux-duck-test](https://github.com/PlatziDev/redux-duck-test) adds helper functions to test ducks. 
+- [Example integration tests](https://engineering.classdojo.com/blog/2017/01/12/integration-testing-react-redux/) with redux. 
+- Testing a redux connected component requires exporting both the component and a default export of the connected component. Then, import the component for unit tests of what is rendered or the connected component to test the connected redux store or for integration testing. [Read more](http://redux.js.org/docs/recipes/WritingTests.html#connected-components) in the redux docs. 
